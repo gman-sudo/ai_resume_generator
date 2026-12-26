@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ resume.personal_info.full_name or "Resume" }}</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.5in 0.58in;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Liberation Sans", "DejaVu Sans", Inter, -apple-system, Arial, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.42;
+      color: #1f2937;
+    }
+    .header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0f766e;
+    }
+    .header h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .contact {
+      font-size: 8.6pt;
+      color: #475569;
+    }
+    .contact span + span::before {
+      content: "  •  ";
+      color: #0f766e;
+    }
+    section {
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+    .entry {
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .entry-title {
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+    .entry-company {
+      font-weight: 600;
+      color: #334155;
+    }
+    .entry-meta {
+      font-size: 8.6pt;
+      color: #64748b;
+      white-space: nowrap;
+    }
+    ul {
+      margin-left: 16px;
+      margin-top: 3px;
+    }
+    li {
+      margin-bottom: 2.5px;
+    }
+    .pill-line {
+      margin-bottom: 4px;
+    }
+    .pill-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .tech-stack {
+      font-size: 8.5pt;
+      color: #0f766e;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>{{ resume.personal_info.full_name or "Your Name" }}</h1>
+    <div class="contact">
+      {% if resume.personal_info.email %}<span>{{ resume.personal_info.email }}</span>{% endif %}
+      {% if resume.personal_info.phone %}<span>{{ resume.personal_info.phone }}</span>{% endif %}
+      {% if resume.personal_info.location %}<span>{{ resume.personal_info.location }}</span>{% endif %}
+      {% if resume.personal_info.linkedin %}<span>{{ resume.personal_info.linkedin }}</span>{% endif %}
+      {% if resume.personal_info.github %}<span>{{ resume.personal_info.github }}</span>{% endif %}
+      {% if resume.personal_info.portfolio %}<span>{{ resume.personal_info.portfolio }}</span>{% endif %}
+    </div>
+  </header>
+
+  {% if resume.summary %}
+  <section>
+    <h2>Summary</h2>
+    <p>{{ resume.summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if resume.skills %}
+  <section>
+    <h2>Skills</h2>
+    {% for skill_group in resume.skills %}
+    <div class="pill-line">
+      <span class="pill-label">{{ skill_group.category }}:</span>
+      {{ skill_group.items | join(" · ") }}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if resume.experience %}
+  <section>
+    <h2>Experience</h2>
+    {% for exp in resume.experience %}
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">{{ exp.role }}</span>
+          {% if exp.company %}<span class="entry-company"> — {{ exp.company }}</span>{% endif %}
+        </div>
+        <span class="entry-meta">
+          {% if exp.location %}{{ exp.location }} | {% endif %}
+          {{ exp.start_date }}{% if exp.start_date or exp.end_date or exp.current %} – {{ "Present" if exp.current else exp.end_date }}{% endif %}
+        </span>
+      </div>
+      {% if exp.bullets %}
+      <ul>
+        {% for bullet in exp.bullets %}
+        {% if bullet.text %}<li>{{ bullet.text }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if resume.projects %}
+  <section>
+    <h2>Projects</h2>
+    {% for proj in resume.projects %}
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">{{ proj.name }}{% if proj.role %} — {{ proj.role }}{% endif %}</span>
+        <span class="entry-meta">{{ proj.start_date }}{% if proj.end_date %} – {{ proj.end_date }}{% endif %}</span>
+      </div>
+      {% if proj.tech_stack or proj.url %}
+      <div class="tech-stack">
+        {% if proj.tech_stack %}{{ proj.tech_stack | join(" · ") }}{% endif %}
+        {% if proj.tech_stack and proj.url %} | {% endif %}
+        {% if proj.url %}{{ proj.url }}{% endif %}
+      </div>
+      {% endif %}
+      {% if proj.bullets %}
+      <ul>
+        {% for bullet in proj.bullets %}
+        {% if bullet.text %}<li>{{ bullet.text }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if resume.education %}
+  <section>
+    <h2>Education</h2>
+    {% for edu in resume.education %}
+    <div class="entry">
+      <div class="entry-header">
+        <div>
+          <span class="entry-title">{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %}</span>
+          <span class="entry-company"> — {{ edu.institution }}</span>
+        </div>
+        <span class="entry-meta">
+          {% if edu.gpa %}GPA {{ edu.gpa }} | {% endif %}
+          {{ edu.start_date }}{% if edu.end_date %} – {{ edu.end_date }}{% endif %}
+        </span>
+      </div>
+      {% if edu.highlights %}
+      <ul>
+        {% for item in edu.highlights %}
+        {% if item.text %}<li>{{ item.text }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if resume.certifications %}
+  <section>
+    <h2>Certifications</h2>
+    {% for cert in resume.certifications %}
+    <div class="pill-line">
+      <span class="pill-label">{{ cert.name }}</span>{% if cert.issuer %} — {{ cert.issuer }}{% endif %}{% if cert.date %} ({{ cert.date }}){% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</body>
+</html>

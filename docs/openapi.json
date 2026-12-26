@@ -1,0 +1,2530 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Resume Generator API",
+    "description": "Unified Python (FastAPI) backend for AI Resume Generator: JWT auth, MongoDB master profiles & tailored resumes, PII-safe LLM workflows (Gemini / OpenAI / Mock), hybrid ATS scoring, SSE streaming auto-improve, and WeasyPrint ATS PDF export.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthTokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthTokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Refresh Tokens",
+        "operationId": "refresh_tokens_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RefreshRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthTokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/LogoutRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPublic"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "tags": [
+          "Master Profile"
+        ],
+        "summary": "Get Profile",
+        "operationId": "get_profile_api_v1_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MasterProfileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Master Profile"
+        ],
+        "summary": "Update Profile",
+        "operationId": "update_profile_api_v1_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterProfileUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MasterProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/profile/upload": {
+      "post": {
+        "tags": [
+          "Master Profile"
+        ],
+        "summary": "Upload And Parse Resume",
+        "operationId": "upload_and_parse_resume_api_v1_profile_upload_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "save",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "If true, overwrites the user's master profile with the parsed content.",
+              "default": false,
+              "title": "Save"
+            },
+            "description": "If true, overwrites the user's master profile with the parsed content."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_and_parse_resume_api_v1_profile_upload_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParsedUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resumes": {
+      "get": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "List Resumes",
+        "operationId": "list_resumes_api_v1_resumes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ResumeSummaryResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Resumes Api V1 Resumes Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Create Resume",
+        "operationId": "create_resume_api_v1_resumes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resumes/{resume_id}": {
+      "get": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Get Resume",
+        "operationId": "get_resume_api_v1_resumes__resume_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Update Resume",
+        "operationId": "update_resume_api_v1_resumes__resume_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Delete Resume",
+        "operationId": "delete_resume_api_v1_resumes__resume_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resumes/{resume_id}/changes/apply": {
+      "post": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Apply Changes",
+        "operationId": "apply_changes_api_v1_resumes__resume_id__changes_apply_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyChangesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resumes/{resume_id}/preview-html": {
+      "post": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Preview Resume Html",
+        "operationId": "preview_resume_html_api_v1_resumes__resume_id__preview_html_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          },
+          {
+            "name": "templateId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "classic_ats",
+                    "modern_minimal"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Templateid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resumes/{resume_id}/export/pdf": {
+      "post": {
+        "tags": [
+          "Tailored Resumes & Export"
+        ],
+        "summary": "Export Resume Pdf",
+        "operationId": "export_resume_pdf_api_v1_resumes__resume_id__export_pdf_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Resume Id"
+            }
+          },
+          {
+            "name": "templateId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "classic_ats",
+                    "modern_minimal"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Templateid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ai/enhance-bullet": {
+      "post": {
+        "tags": [
+          "AI & ATS Services"
+        ],
+        "summary": "Enhance Bullet",
+        "operationId": "enhance_bullet_api_v1_ai_enhance_bullet_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnhanceBulletRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnhanceBulletResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/tailor-jd": {
+      "post": {
+        "tags": [
+          "AI & ATS Services"
+        ],
+        "summary": "Tailor To Jd",
+        "operationId": "tailor_to_jd_api_v1_ai_tailor_jd_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TailorJDRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TailorJDResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/ats-score": {
+      "post": {
+        "tags": [
+          "AI & ATS Services"
+        ],
+        "summary": "Score Ats",
+        "operationId": "score_ats_api_v1_ai_ats_score_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ATSScoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ATSScoreResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/auto-improve": {
+      "post": {
+        "tags": [
+          "AI & ATS Services"
+        ],
+        "summary": "Auto Improve Stream",
+        "description": "Stream multi-step autonomous resume improvement progress & diffs over SSE.",
+        "operationId": "auto_improve_stream_api_v1_ai_auto_improve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutoImproveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ai/auto-improve/upload": {
+      "post": {
+        "tags": [
+          "AI & ATS Services"
+        ],
+        "summary": "Auto Improve From Upload Stream",
+        "description": "Upload PDF/DOCX, create a tailored resume record, and stream autonomous improvement SSE.",
+        "operationId": "auto_improve_from_upload_stream_api_v1_ai_auto_improve_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_auto_improve_from_upload_stream_api_v1_ai_auto_improve_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates": {
+      "get": {
+        "tags": [
+          "Templates"
+        ],
+        "summary": "Get Templates",
+        "description": "Return all available ATS-friendly PDF templates.",
+        "operationId": "get_templates_api_v1_templates_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TemplateInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Get Templates Api V1 Templates Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ATSReport": {
+        "properties": {
+          "score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "keywordScore": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Keywordscore"
+          },
+          "sectionScore": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Sectionscore"
+          },
+          "matchedKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matchedkeywords"
+          },
+          "missingKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingkeywords"
+          },
+          "sectionFeedback": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sectionfeedback"
+          },
+          "computedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Computedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "keywordScore",
+          "sectionScore"
+        ],
+        "title": "ATSReport"
+      },
+      "ATSScoreRequest": {
+        "properties": {
+          "resumeId": {
+            "type": "string",
+            "title": "Resumeid"
+          },
+          "jobDescription": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 15000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobdescription"
+          },
+          "includeAiFeedback": {
+            "type": "boolean",
+            "title": "Includeaifeedback",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "resumeId"
+        ],
+        "title": "ATSScoreRequest"
+      },
+      "ATSScoreResponse": {
+        "properties": {
+          "resumeId": {
+            "type": "string",
+            "title": "Resumeid"
+          },
+          "atsReport": {
+            "$ref": "#/components/schemas/ATSReport"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resumeId",
+          "atsReport"
+        ],
+        "title": "ATSScoreResponse"
+      },
+      "ApplyChangesRequest": {
+        "properties": {
+          "acceptIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Acceptids"
+          },
+          "rejectIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rejectids"
+          },
+          "acceptAll": {
+            "type": "boolean",
+            "title": "Acceptall",
+            "default": false
+          },
+          "rejectAll": {
+            "type": "boolean",
+            "title": "Rejectall",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "ApplyChangesRequest"
+      },
+      "AuthTokenResponse": {
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "title": "Accesstoken"
+          },
+          "refreshToken": {
+            "type": "string",
+            "title": "Refreshtoken"
+          },
+          "tokenType": {
+            "type": "string",
+            "title": "Tokentype",
+            "default": "bearer"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "title": "Expiresin",
+            "description": "Access token lifetime in seconds."
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserPublic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "expiresIn",
+          "user"
+        ],
+        "title": "AuthTokenResponse"
+      },
+      "AutoImproveRequest": {
+        "properties": {
+          "resumeId": {
+            "type": "string",
+            "title": "Resumeid"
+          },
+          "targetJobDescription": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 15000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetjobdescription"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resumeId"
+        ],
+        "title": "AutoImproveRequest"
+      },
+      "Body_auto_improve_from_upload_stream_api_v1_ai_auto_improve_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "default": "Auto-Improved Resume"
+          },
+          "job_description": {
+            "type": "string",
+            "title": "Job Description",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_auto_improve_from_upload_stream_api_v1_ai_auto_improve_upload_post"
+      },
+      "Body_upload_and_parse_resume_api_v1_profile_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_and_parse_resume_api_v1_profile_upload_post"
+      },
+      "BulletItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "BulletItem"
+      },
+      "BulletVariant": {
+        "properties": {
+          "rewritten": {
+            "type": "string",
+            "title": "Rewritten"
+          },
+          "framework": {
+            "type": "string",
+            "enum": [
+              "STAR",
+              "XYZ"
+            ],
+            "title": "Framework",
+            "default": "XYZ"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "suggestedMetrics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggestedmetrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rewritten",
+          "rationale"
+        ],
+        "title": "BulletVariant"
+      },
+      "CertificationItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Name",
+            "default": ""
+          },
+          "issuer": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Issuer",
+            "default": ""
+          },
+          "date": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Date",
+            "default": ""
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Url",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "CertificationItem"
+      },
+      "ChangeProposal": {
+        "properties": {
+          "changeId": {
+            "type": "string",
+            "title": "Changeid"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "experience",
+              "projects",
+              "education",
+              "skills"
+            ],
+            "title": "Section"
+          },
+          "entryId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entryid"
+          },
+          "bulletId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bulletid"
+          },
+          "before": {
+            "type": "string",
+            "title": "Before"
+          },
+          "after": {
+            "type": "string",
+            "title": "After"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Reason"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "impact",
+              "ats_keyword",
+              "clarity",
+              "quantification",
+              "formatting"
+            ],
+            "title": "Category",
+            "default": "impact"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected"
+            ],
+            "title": "Status",
+            "default": "pending"
+          }
+        },
+        "type": "object",
+        "required": [
+          "section",
+          "before",
+          "after",
+          "reason"
+        ],
+        "title": "ChangeProposal",
+        "description": "Structured before/after diff item consumed by react-diff-viewer on the frontend."
+      },
+      "EducationItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "institution": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Institution",
+            "default": ""
+          },
+          "degree": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Degree",
+            "default": ""
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Field",
+            "default": ""
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Location",
+            "default": ""
+          },
+          "startDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Startdate",
+            "default": ""
+          },
+          "endDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Enddate",
+            "default": ""
+          },
+          "gpa": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Gpa",
+            "default": ""
+          },
+          "highlights": {
+            "items": {
+              "$ref": "#/components/schemas/BulletItem"
+            },
+            "type": "array",
+            "maxItems": 15,
+            "title": "Highlights"
+          }
+        },
+        "type": "object",
+        "title": "EducationItem"
+      },
+      "EnhanceBulletRequest": {
+        "properties": {
+          "bulletText": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Bullettext"
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Role",
+            "default": ""
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Company",
+            "default": ""
+          },
+          "targetJobDescription": {
+            "type": "string",
+            "maxLength": 10000,
+            "title": "Targetjobdescription",
+            "default": ""
+          },
+          "numVariants": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Numvariants",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "bulletText"
+        ],
+        "title": "EnhanceBulletRequest"
+      },
+      "EnhanceBulletResponse": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/BulletVariant"
+            },
+            "type": "array",
+            "title": "Variants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "variants"
+        ],
+        "title": "EnhanceBulletResponse"
+      },
+      "ExperienceItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Company",
+            "default": ""
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Role",
+            "default": ""
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Location",
+            "default": ""
+          },
+          "startDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Startdate",
+            "default": ""
+          },
+          "endDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Enddate",
+            "default": ""
+          },
+          "current": {
+            "type": "boolean",
+            "title": "Current",
+            "default": false
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/components/schemas/BulletItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Bullets"
+          }
+        },
+        "type": "object",
+        "title": "ExperienceItem"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LogoutRequest": {
+        "properties": {
+          "refreshToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refreshtoken",
+            "description": "Optional when sent via HttpOnly refresh_token cookie."
+          }
+        },
+        "type": "object",
+        "title": "LogoutRequest"
+      },
+      "MasterProfileResponse": {
+        "properties": {
+          "personalInfo": {
+            "$ref": "#/components/schemas/PersonalInfo"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2500,
+            "title": "Summary",
+            "default": ""
+          },
+          "experience": {
+            "items": {
+              "$ref": "#/components/schemas/ExperienceItem"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Experience"
+          },
+          "education": {
+            "items": {
+              "$ref": "#/components/schemas/EducationItem"
+            },
+            "type": "array",
+            "maxItems": 15,
+            "title": "Education"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Projects"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillCategory"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Skills"
+          },
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Certifications"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "sourceFiles": {
+            "items": {
+              "$ref": "#/components/schemas/SourceFileRecord"
+            },
+            "type": "array",
+            "title": "Sourcefiles"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "updatedAt"
+        ],
+        "title": "MasterProfileResponse"
+      },
+      "MasterProfileUpdate": {
+        "properties": {
+          "personalInfo": {
+            "$ref": "#/components/schemas/PersonalInfo"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2500,
+            "title": "Summary",
+            "default": ""
+          },
+          "experience": {
+            "items": {
+              "$ref": "#/components/schemas/ExperienceItem"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Experience"
+          },
+          "education": {
+            "items": {
+              "$ref": "#/components/schemas/EducationItem"
+            },
+            "type": "array",
+            "maxItems": 15,
+            "title": "Education"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Projects"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillCategory"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Skills"
+          },
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Certifications"
+          }
+        },
+        "type": "object",
+        "title": "MasterProfileUpdate",
+        "description": "Payload to replace/update the authenticated user's master profile."
+      },
+      "ParsedUploadResponse": {
+        "properties": {
+          "parsedProfile": {
+            "$ref": "#/components/schemas/ResumeContent"
+          },
+          "saved": {
+            "type": "boolean",
+            "title": "Saved"
+          },
+          "sourceFile": {
+            "$ref": "#/components/schemas/SourceFileRecord"
+          },
+          "piiRedactedCount": {
+            "type": "integer",
+            "title": "Piiredactedcount",
+            "description": "Number of PII entities masked locally before sending raw text to the LLM."
+          }
+        },
+        "type": "object",
+        "required": [
+          "parsedProfile",
+          "saved",
+          "sourceFile",
+          "piiRedactedCount"
+        ],
+        "title": "ParsedUploadResponse"
+      },
+      "PersonalInfo": {
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Fullname",
+            "default": ""
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Email",
+            "default": ""
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Phone",
+            "default": ""
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Location",
+            "default": ""
+          },
+          "linkedin": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Linkedin",
+            "default": ""
+          },
+          "github": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Github",
+            "default": ""
+          },
+          "portfolio": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Portfolio",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "PersonalInfo"
+      },
+      "ProjectItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Name",
+            "default": ""
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Role",
+            "default": ""
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Url",
+            "default": ""
+          },
+          "techStack": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Techstack"
+          },
+          "startDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Startdate",
+            "default": ""
+          },
+          "endDate": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Enddate",
+            "default": ""
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/components/schemas/BulletItem"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Bullets"
+          }
+        },
+        "type": "object",
+        "title": "ProjectItem"
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refreshToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refreshtoken",
+            "description": "Optional when sent via HttpOnly refresh_token cookie."
+          }
+        },
+        "type": "object",
+        "title": "RefreshRequest"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "fullName": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Fullname"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "fullName"
+        ],
+        "title": "RegisterRequest"
+      },
+      "ResumeContent": {
+        "properties": {
+          "personalInfo": {
+            "$ref": "#/components/schemas/PersonalInfo"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2500,
+            "title": "Summary",
+            "default": ""
+          },
+          "experience": {
+            "items": {
+              "$ref": "#/components/schemas/ExperienceItem"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Experience"
+          },
+          "education": {
+            "items": {
+              "$ref": "#/components/schemas/EducationItem"
+            },
+            "type": "array",
+            "maxItems": 15,
+            "title": "Education"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Projects"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillCategory"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Skills"
+          },
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationItem"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Certifications"
+          }
+        },
+        "type": "object",
+        "title": "ResumeContent",
+        "description": "Canonical structured resume content shared between MasterProfile and TailoredResume."
+      },
+      "ResumeCreateRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "default": "Untitled Resume"
+          },
+          "templateId": {
+            "type": "string",
+            "enum": [
+              "classic_ats",
+              "modern_minimal"
+            ],
+            "title": "Templateid",
+            "default": "classic_ats"
+          },
+          "cloneFromMaster": {
+            "type": "boolean",
+            "title": "Clonefrommaster",
+            "default": true
+          },
+          "targetJob": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetJob"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "content": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResumeContent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ResumeCreateRequest"
+      },
+      "ResumeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "templateId": {
+            "type": "string",
+            "enum": [
+              "classic_ats",
+              "modern_minimal"
+            ],
+            "title": "Templateid"
+          },
+          "targetJob": {
+            "$ref": "#/components/schemas/TargetJob"
+          },
+          "content": {
+            "$ref": "#/components/schemas/ResumeContent"
+          },
+          "atsReport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ATSReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingChanges": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeProposal"
+            },
+            "type": "array",
+            "title": "Pendingchanges"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "title",
+          "templateId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "ResumeResponse"
+      },
+      "ResumeSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "templateId": {
+            "type": "string",
+            "enum": [
+              "classic_ats",
+              "modern_minimal"
+            ],
+            "title": "Templateid"
+          },
+          "targetRole": {
+            "type": "string",
+            "title": "Targetrole",
+            "default": ""
+          },
+          "targetCompany": {
+            "type": "string",
+            "title": "Targetcompany",
+            "default": ""
+          },
+          "atsScore": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atsscore"
+          },
+          "pendingChangesCount": {
+            "type": "integer",
+            "title": "Pendingchangescount",
+            "default": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "templateId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "ResumeSummaryResponse"
+      },
+      "ResumeUpdateRequest": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "templateId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "classic_ats",
+                  "modern_minimal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Templateid"
+          },
+          "targetJob": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetJob"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "content": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResumeContent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ResumeUpdateRequest"
+      },
+      "SkillCategory": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Category",
+            "default": "Skills"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "SkillCategory"
+      },
+      "SourceFileRecord": {
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "title": "Fileid"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "storageKey": {
+            "type": "string",
+            "title": "Storagekey"
+          },
+          "contentType": {
+            "type": "string",
+            "title": "Contenttype"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "title": "Sizebytes"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploadedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "storageKey",
+          "contentType",
+          "sizeBytes"
+        ],
+        "title": "SourceFileRecord"
+      },
+      "TailorJDRequest": {
+        "properties": {
+          "resumeId": {
+            "type": "string",
+            "title": "Resumeid"
+          },
+          "jobDescription": {
+            "type": "string",
+            "maxLength": 15000,
+            "minLength": 20,
+            "title": "Jobdescription"
+          },
+          "targetRole": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Targetrole",
+            "default": ""
+          },
+          "targetCompany": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Targetcompany",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "resumeId",
+          "jobDescription"
+        ],
+        "title": "TailorJDRequest"
+      },
+      "TailorJDResponse": {
+        "properties": {
+          "resumeId": {
+            "type": "string",
+            "title": "Resumeid"
+          },
+          "targetJob": {
+            "$ref": "#/components/schemas/TargetJob"
+          },
+          "atsReport": {
+            "$ref": "#/components/schemas/ATSReport"
+          },
+          "pendingChanges": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeProposal"
+            },
+            "type": "array",
+            "title": "Pendingchanges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resumeId",
+          "targetJob",
+          "atsReport",
+          "pendingChanges"
+        ],
+        "title": "TailorJDResponse"
+      },
+      "TargetJob": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Role",
+            "default": ""
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Company",
+            "default": ""
+          },
+          "rawDescription": {
+            "type": "string",
+            "maxLength": 15000,
+            "title": "Rawdescription",
+            "default": ""
+          },
+          "extractedKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extractedkeywords"
+          },
+          "requiredSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requiredskills"
+          }
+        },
+        "type": "object",
+        "title": "TargetJob"
+      },
+      "TemplateInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "classic_ats",
+              "modern_minimal"
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "atsFriendly": {
+            "type": "boolean",
+            "title": "Atsfriendly",
+            "default": true
+          },
+          "bestFor": {
+            "type": "string",
+            "title": "Bestfor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "bestFor"
+        ],
+        "title": "TemplateInfo"
+      },
+      "UserPublic": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "fullName": {
+            "type": "string",
+            "title": "Fullname"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "fullName",
+          "createdAt"
+        ],
+        "title": "UserPublic"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,950 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Resume Generator Canonical Schemas",
+  "ResumeContent": {
+    "$defs": {
+      "BulletItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "title": "BulletItem",
+        "type": "object"
+      },
+      "CertificationItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          },
+          "issuer": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Issuer",
+            "type": "string"
+          },
+          "date": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Date",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "title": "CertificationItem",
+        "type": "object"
+      },
+      "EducationItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "institution": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Institution",
+            "type": "string"
+          },
+          "degree": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Degree",
+            "type": "string"
+          },
+          "field": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Field",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "gpa": {
+            "default": "",
+            "maxLength": 32,
+            "title": "Gpa",
+            "type": "string"
+          },
+          "highlights": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 15,
+            "title": "Highlights",
+            "type": "array"
+          }
+        },
+        "title": "EducationItem",
+        "type": "object"
+      },
+      "ExperienceItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "company": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Company",
+            "type": "string"
+          },
+          "role": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Role",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "current": {
+            "default": false,
+            "title": "Current",
+            "type": "boolean"
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 25,
+            "title": "Bullets",
+            "type": "array"
+          }
+        },
+        "title": "ExperienceItem",
+        "type": "object"
+      },
+      "PersonalInfo": {
+        "properties": {
+          "fullName": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Fullname",
+            "type": "string"
+          },
+          "email": {
+            "default": "",
+            "maxLength": 254,
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Phone",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "linkedin": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Linkedin",
+            "type": "string"
+          },
+          "github": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Github",
+            "type": "string"
+          },
+          "portfolio": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Portfolio",
+            "type": "string"
+          }
+        },
+        "title": "PersonalInfo",
+        "type": "object"
+      },
+      "ProjectItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Role",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Url",
+            "type": "string"
+          },
+          "techStack": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Techstack",
+            "type": "array"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 20,
+            "title": "Bullets",
+            "type": "array"
+          }
+        },
+        "title": "ProjectItem",
+        "type": "object"
+      },
+      "SkillCategory": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "default": "Skills",
+            "maxLength": 80,
+            "title": "Category",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 60,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "SkillCategory",
+        "type": "object"
+      }
+    },
+    "description": "Canonical structured resume content shared between MasterProfile and TailoredResume.",
+    "properties": {
+      "personalInfo": {
+        "$ref": "#/$defs/PersonalInfo"
+      },
+      "summary": {
+        "default": "",
+        "maxLength": 2500,
+        "title": "Summary",
+        "type": "string"
+      },
+      "experience": {
+        "items": {
+          "$ref": "#/$defs/ExperienceItem"
+        },
+        "maxItems": 30,
+        "title": "Experience",
+        "type": "array"
+      },
+      "education": {
+        "items": {
+          "$ref": "#/$defs/EducationItem"
+        },
+        "maxItems": 15,
+        "title": "Education",
+        "type": "array"
+      },
+      "projects": {
+        "items": {
+          "$ref": "#/$defs/ProjectItem"
+        },
+        "maxItems": 25,
+        "title": "Projects",
+        "type": "array"
+      },
+      "skills": {
+        "items": {
+          "$ref": "#/$defs/SkillCategory"
+        },
+        "maxItems": 20,
+        "title": "Skills",
+        "type": "array"
+      },
+      "certifications": {
+        "items": {
+          "$ref": "#/$defs/CertificationItem"
+        },
+        "maxItems": 25,
+        "title": "Certifications",
+        "type": "array"
+      }
+    },
+    "title": "ResumeContent",
+    "type": "object"
+  },
+  "TailoredResume": {
+    "$defs": {
+      "ATSReport": {
+        "properties": {
+          "score": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Score",
+            "type": "integer"
+          },
+          "keywordScore": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Keywordscore",
+            "type": "integer"
+          },
+          "sectionScore": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Sectionscore",
+            "type": "integer"
+          },
+          "matchedKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Matchedkeywords",
+            "type": "array"
+          },
+          "missingKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missingkeywords",
+            "type": "array"
+          },
+          "sectionFeedback": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sectionfeedback",
+            "type": "array"
+          },
+          "computedAt": {
+            "format": "date-time",
+            "title": "Computedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "score",
+          "keywordScore",
+          "sectionScore"
+        ],
+        "title": "ATSReport",
+        "type": "object"
+      },
+      "BulletItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "title": "BulletItem",
+        "type": "object"
+      },
+      "CertificationItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          },
+          "issuer": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Issuer",
+            "type": "string"
+          },
+          "date": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Date",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "title": "CertificationItem",
+        "type": "object"
+      },
+      "ChangeProposal": {
+        "description": "Structured before/after diff item consumed by react-diff-viewer on the frontend.",
+        "properties": {
+          "changeId": {
+            "title": "Changeid",
+            "type": "string"
+          },
+          "section": {
+            "enum": [
+              "summary",
+              "experience",
+              "projects",
+              "education",
+              "skills"
+            ],
+            "title": "Section",
+            "type": "string"
+          },
+          "entryId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entryid"
+          },
+          "bulletId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bulletid"
+          },
+          "before": {
+            "title": "Before",
+            "type": "string"
+          },
+          "after": {
+            "title": "After",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "title": "Reason",
+            "type": "string"
+          },
+          "category": {
+            "default": "impact",
+            "enum": [
+              "impact",
+              "ats_keyword",
+              "clarity",
+              "quantification",
+              "formatting"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "status": {
+            "default": "pending",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "section",
+          "before",
+          "after",
+          "reason"
+        ],
+        "title": "ChangeProposal",
+        "type": "object"
+      },
+      "EducationItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "institution": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Institution",
+            "type": "string"
+          },
+          "degree": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Degree",
+            "type": "string"
+          },
+          "field": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Field",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "gpa": {
+            "default": "",
+            "maxLength": 32,
+            "title": "Gpa",
+            "type": "string"
+          },
+          "highlights": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 15,
+            "title": "Highlights",
+            "type": "array"
+          }
+        },
+        "title": "EducationItem",
+        "type": "object"
+      },
+      "ExperienceItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "company": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Company",
+            "type": "string"
+          },
+          "role": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Role",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "current": {
+            "default": false,
+            "title": "Current",
+            "type": "boolean"
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 25,
+            "title": "Bullets",
+            "type": "array"
+          }
+        },
+        "title": "ExperienceItem",
+        "type": "object"
+      },
+      "PersonalInfo": {
+        "properties": {
+          "fullName": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Fullname",
+            "type": "string"
+          },
+          "email": {
+            "default": "",
+            "maxLength": 254,
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Phone",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Location",
+            "type": "string"
+          },
+          "linkedin": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Linkedin",
+            "type": "string"
+          },
+          "github": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Github",
+            "type": "string"
+          },
+          "portfolio": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Portfolio",
+            "type": "string"
+          }
+        },
+        "title": "PersonalInfo",
+        "type": "object"
+      },
+      "ProjectItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Role",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Url",
+            "type": "string"
+          },
+          "techStack": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Techstack",
+            "type": "array"
+          },
+          "startDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Startdate",
+            "type": "string"
+          },
+          "endDate": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Enddate",
+            "type": "string"
+          },
+          "bullets": {
+            "items": {
+              "$ref": "#/$defs/BulletItem"
+            },
+            "maxItems": 20,
+            "title": "Bullets",
+            "type": "array"
+          }
+        },
+        "title": "ProjectItem",
+        "type": "object"
+      },
+      "ResumeContent": {
+        "description": "Canonical structured resume content shared between MasterProfile and TailoredResume.",
+        "properties": {
+          "personalInfo": {
+            "$ref": "#/$defs/PersonalInfo"
+          },
+          "summary": {
+            "default": "",
+            "maxLength": 2500,
+            "title": "Summary",
+            "type": "string"
+          },
+          "experience": {
+            "items": {
+              "$ref": "#/$defs/ExperienceItem"
+            },
+            "maxItems": 30,
+            "title": "Experience",
+            "type": "array"
+          },
+          "education": {
+            "items": {
+              "$ref": "#/$defs/EducationItem"
+            },
+            "maxItems": 15,
+            "title": "Education",
+            "type": "array"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/$defs/ProjectItem"
+            },
+            "maxItems": 25,
+            "title": "Projects",
+            "type": "array"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/$defs/SkillCategory"
+            },
+            "maxItems": 20,
+            "title": "Skills",
+            "type": "array"
+          },
+          "certifications": {
+            "items": {
+              "$ref": "#/$defs/CertificationItem"
+            },
+            "maxItems": 25,
+            "title": "Certifications",
+            "type": "array"
+          }
+        },
+        "title": "ResumeContent",
+        "type": "object"
+      },
+      "SkillCategory": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "category": {
+            "default": "Skills",
+            "maxLength": 80,
+            "title": "Category",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 60,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "SkillCategory",
+        "type": "object"
+      },
+      "TargetJob": {
+        "properties": {
+          "role": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Role",
+            "type": "string"
+          },
+          "company": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Company",
+            "type": "string"
+          },
+          "rawDescription": {
+            "default": "",
+            "maxLength": 15000,
+            "title": "Rawdescription",
+            "type": "string"
+          },
+          "extractedKeywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Extractedkeywords",
+            "type": "array"
+          },
+          "requiredSkills": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requiredskills",
+            "type": "array"
+          }
+        },
+        "title": "TargetJob",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "userId": {
+        "title": "Userid",
+        "type": "string"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "templateId": {
+        "enum": [
+          "classic_ats",
+          "modern_minimal"
+        ],
+        "title": "Templateid",
+        "type": "string"
+      },
+      "targetJob": {
+        "$ref": "#/$defs/TargetJob"
+      },
+      "content": {
+        "$ref": "#/$defs/ResumeContent"
+      },
+      "atsReport": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ATSReport"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "pendingChanges": {
+        "items": {
+          "$ref": "#/$defs/ChangeProposal"
+        },
+        "title": "Pendingchanges",
+        "type": "array"
+      },
+      "createdAt": {
+        "format": "date-time",
+        "title": "Createdat",
+        "type": "string"
+      },
+      "updatedAt": {
+        "format": "date-time",
+        "title": "Updatedat",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "userId",
+      "title",
+      "templateId",
+      "createdAt",
+      "updatedAt"
+    ],
+    "title": "ResumeResponse",
+    "type": "object"
+  }
+}

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-resume-generator-backend"
+version = "0.1.0"
+description = "Unified FastAPI backend for AI Resume Generator (Auth, MongoDB, PII-safe AI workflows, ATS scoring, WeasyPrint PDF export)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "email-validator>=2.2.0",
+    "motor>=3.6.0",
+    "pymongo>=4.9.0",
+    "pyjwt>=2.9.0",
+    "argon2-cffi>=23.1.0",
+    "slowapi>=0.1.9",
+    "python-multipart>=0.0.12",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.2",
+    "weasyprint>=62.3",
+    "jinja2>=3.1.4",
+    "google-genai>=1.0.0",
+    "openai>=1.55.0",
+    "httpx>=0.27.0",
+    "boto3>=1.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "mongomock-motor>=0.0.34",
+    "ruff>=0.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]
